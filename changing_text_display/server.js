@@ -14,7 +14,6 @@ app.get('/message', (req, res) => res.json(currentMessage));
 
 app.post('/message', (req, res) => {
   currentMessage.text = req.body.text || "";
-  io.sockets.emit('update', currentMessage);
   res.json({ ok: true });
 });
 
